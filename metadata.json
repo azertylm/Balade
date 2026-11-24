@@ -1,0 +1,6 @@
+{
+  "name": "Curioz — Alphabette",
+  "description": "L'Oreille Locale par Alphabette : balades culturelles audio-guide, secrets de quartier et anecdotes locales.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    min-height: 100vh;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+/* Mode BIG : agrandit uniquement le contenu principal (jamais la Double Barre) */
+.curioz-content {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.curioz-content.is-big {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.curioz-content.is-big .curioz-h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.curioz-content.is-big .curioz-h3 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.curioz-content.is-big .curioz-body {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.curioz-content.is-big .curioz-meta {
+  font-size: 15px;
+}
+
+.curioz-content.is-big .curioz-input {
+  font-size: 19px;
+  min-height: 56px;
+}
+
+/* Animation onde vocale uniquement pendant la dictée active */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(225, 29, 72, 0);
+  }
+  100% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+  }
+}
+
+.recording-pulse {
+  animation: pulseRing 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording-pulse {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    border: 1.5px solid #0f172a !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin-bottom: 16px;
+    box-shadow: none !important;
+  }
+}

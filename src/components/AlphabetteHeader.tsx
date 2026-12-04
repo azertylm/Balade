@@ -653,15 +653,6 @@ export const AlphabetteHeader: React.FC<AlphabetteHeaderProps> = ({
                       Accès complet à une application au choix.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-amber-500 p-4 bg-amber-50/70 dark:bg-amber-950/20">
-                    <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
-                      Pass Intégral
-                    </p>
-                    <p className="text-2xl font-extrabold mt-1 tabular-nums">40 € / an</p>
-                    <p className="text-xs text-slate-700 dark:text-slate-300 mt-1">
-                      Accès illimité à toutes les applis Alphabette.
-                    </p>
-                  </div>
                 </div>
                 <button
                   type="button"

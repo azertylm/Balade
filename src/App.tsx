@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlphabetteHeader } from './components/AlphabetteHeader';
+
 import { BaladeView } from './components/BaladeView';
 import { speakFrench, stopSpeaking } from './utils/speech';
 import type { BaladeData } from './types';
@@ -164,18 +164,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-zinc-100">
-      {/* DOUBLE BARRE ALPHABETTE (STYLE INFO PERSO) */}
-      <AlphabetteHeader
-        isDark={isDark}
-        onToggleDark={() => setIsDark((prev) => !prev)}
-        isBig={isBig}
-        onToggleBig={() => setIsBig((prev) => !prev)}
-        onEnableSimpleMode={handleEnableSimpleMode}
-        isSpeakingPage={isSpeaking}
-        onToggleSpeakPage={handleToggleSpeakPage}
-        onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        onNotify={notify}
-      />
+
 
       {/* CONTENU PRINCIPAL BALADE UNIQUEMENT */}
       <main
